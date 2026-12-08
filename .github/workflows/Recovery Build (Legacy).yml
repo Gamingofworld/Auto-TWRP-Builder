@@ -14,7 +14,7 @@ on:
       MANIFEST_BRANCH:
         description: 'MANIFEST_BRANCH'
         required: true
-        default: 'twrp-8.1'
+        default: 'twrp-12.1'
       BUILD_TARGET:
         description: 'BUILD_TARGET'
         required: true
@@ -23,7 +23,7 @@ on:
 jobs:
   build:
     if: github.event.repository.owner.id == github.event.sender.id
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
     permissions:
       contents: write
     steps:
@@ -93,12 +93,13 @@ jobs:
       run: |
         repo sync -j$(nproc --all) --force-sync
       working-directory: workspace
-    - name: Generate Device Tree
+      - name: Generate Device Tree
       run: |
-        wget ${{ github.event.inputs.IMG_URL }}
-        python3 ${GITHUB_WORKSPACE}/scripts/build.py -i *.img -o device
-      working-directory: ${{ steps.pwd.outputs.workspace-folder }}
-      id: gdt
+          mkdir -p device/samsung
+          git clone -b main https://github.com/Gamingofworld/android_device_samsung_a71x
+          echo "DEVICE_PATH=device/samsung/a71x" >> $GITHUB_OUTPUT
+        working-directory: ${{ steps.pwd.outputs.workspace-folder }}
+        id: gdt
 
     - name: Sync Device Dependencies
       run: |
