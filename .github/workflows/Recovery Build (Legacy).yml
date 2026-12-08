@@ -93,13 +93,13 @@ jobs:
       run: |
         repo sync -j$(nproc --all) --force-sync
       working-directory: workspace
-      - name: Generate Device Tree
-      run: |
-          mkdir -p device/samsung
-          git clone -b main https://github.com/Gamingofworld/android_device_samsung_a71x
-          echo "DEVICE_PATH=device/samsung/a71x" >> $GITHUB_OUTPUT
-        working-directory: ${{ steps.pwd.outputs.workspace-folder }}
-        id: gdt
+    - name: Generate Device Tree
+    run: |
+        mkdir -p device/samsung
+        git clone -b main https://github.com/Gamingofworld/android_device_samsung_a71x
+        echo "DEVICE_PATH=device/samsung/a71x" >> $GITHUB_OUTPUT
+      working-directory: ${{ steps.pwd.outputs.workspace-folder }}
+      id: gdt
 
     - name: Sync Device Dependencies
       run: |
